@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>📊 Stock AI Dashboard</h2>
+
+<!-- INPUT FORM -->
+<form method="POST">
+    <input type="text" name="ticker" placeholder="Enter ticker (AAPL)" required>
+    <button type="submit">Analyze</button>
+</form>
+
+{% if stock %}
+
+<hr>
+
+<h3>📈 Stock Info</h3>
+
+<p><strong>Company:</strong> {{ stock.company }}</p>
+<p><strong>Ticker:</strong> {{ stock.ticker }}</p>
+<p><strong>Price:</strong> {{ stock.price }}</p>
+<p><strong>P/E Ratio:</strong> {{ stock.pe_ratio }}</p>
+<p><strong>Beta:</strong> {{ stock.beta }}</p>
+<p><strong>Sector:</strong> {{ stock.sector }}</p>
+
+{% endif %}
+
+{% if ml_result %}
+
+<hr>
+
+<h3>🧠 ML Prediction</h3>
+
+<p><strong>Direction:</strong> {{ ml_result.prediction }}</p>
+<p><strong>Confidence:</strong> {{ ml_result.confidence }}%</p>
+<p><b>Decision:</b> {{ ml_result.decision }}</p>
+
+<hr>
+{% if ml_result.feature_insights %}
+  <h3>📊 Feature Signals</h3>
+  <ul>
+    {% for item in ml_result.feature_insights %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+
+<h3>🤖 AI Analyst Report</h3>
+
+<p style="white-space: pre-line;">
+    {{ ml_result.ai_report }}
+</p>
+
+
+
+{% endif %}
+
+{% endblock %}
